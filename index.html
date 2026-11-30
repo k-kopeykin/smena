@@ -1,0 +1,127 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="ru" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A0D13">
+<title>СМЕНА — учёт доставок и заработка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A0D13'/%3E%3Cpath d='M14 46a18 18 0 0136 0' fill='none' stroke='%23FFB020' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M32 46L42 28' stroke='%2322D3EE' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div class="bg"><div class="au"><i></i><i></i><i></i></div></div><div class="grain"></div>
+
+<header class="top">
+  <a class="brand" href="#" data-act="home">
+    <span class="logo"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke-linecap="round"><path d="M4 18a8 8 0 0116 0" stroke="var(--cl)" stroke-width="2.2"/><path d="M12 18l4.5-6.5" stroke="var(--km)" stroke-width="2.2"/><circle cx="12" cy="18" r="1.4" fill="var(--cl)"/></svg></span>
+    <span class="bt"><b>СМЕНА</b><i id="brandSub">доставки · км · заработок</i></span>
+  </a>
+  <div class="ta">
+    <button class="ib" id="syncBtn" data-act="sync" title="Хранилище"><span class="dot" id="syncDot"></span><span class="sl" id="syncLabel">…</span></button>
+    <button class="ib" id="sndBtn" data-act="sound" aria-pressed="true" aria-label="Звук"></button>
+    <button class="ib" id="thBtn" data-act="theme" aria-label="Тема"></button>
+    <button class="ib" id="setBtn" data-act="settings" aria-label="Настройки"></button>
+  </div>
+</header>
+
+<main>
+  <div class="pb" id="periodBar"><div class="pbi">
+    <div class="seg" id="pseg" role="tablist" aria-label="Период">
+      <button role="tab" data-act="pmode" data-mode="month" aria-selected="true">Месяц</button>
+      <button role="tab" data-act="pmode" data-mode="first" aria-selected="false">1–15</button>
+      <button role="tab" data-act="pmode" data-mode="second" aria-selected="false">16–31</button>
+      <button role="tab" data-act="pmode" data-mode="custom" aria-selected="false">Свой</button>
+    </div>
+    <div class="prow">
+      <div class="mnav" id="mnav"><button data-act="mstep" data-d="-1" aria-label="Предыдущий месяц">‹</button><b id="mLabel">—</b><button data-act="mstep" data-d="1" aria-label="Следующий месяц">›</button></div>
+      <div class="cr" id="crange" hidden><input type="date" id="dFrom" data-inp="from" aria-label="Начало периода"><span style="color:var(--i3)">—</span><input type="date" id="dTo" data-inp="to" aria-label="Конец периода"></div>
+      <div class="uch" id="uChips"></div>
+    </div>
+  </div></div>
+
+  <section class="view on" id="v-overview"><div class="wrap">
+    <div id="active"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="strip" id="strip"></div>
+    <div class="card">
+      <div class="ch"><h2 id="chTitle">Заработок по дням</h2><span class="hint" id="chHint"></span></div>
+      <div class="cb">
+        <div class="seg" id="mseg" role="tablist" style="margin-bottom:12px">
+          <button role="tab" data-act="metric" data-m="money" aria-selected="true">₽</button>
+          <button role="tab" data-act="metric" data-m="orders" aria-selected="false">Заказы</button>
+          <button role="tab" data-act="metric" data-m="hours" aria-selected="false">Часы</button>
+          <button role="tab" data-act="metric" data-m="km" aria-selected="false">Км</button>
+        </div>
+        <div class="cw" id="dWrap"><div id="dChart"></div><div class="tip" id="dTip"></div></div>
+        <div class="leg" id="dLeg"></div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card"><div class="ch"><h2>Из чего складывается доход</h2></div><div class="cb"><div class="drow"><div id="donut"></div><div class="dlist" id="dList"></div></div></div></div>
+      <div class="card"><div class="ch"><h2>Кто сколько наездил</h2><span class="hint" id="cmpHint"></span></div><div class="cb"><div class="ucmp" id="uCompare"></div></div></div>
+    </div>
+    <div class="card" id="payCard"></div>
+    <div class="card">
+      <div class="ch"><h2>Журнал смен</h2><span class="hint" id="jHint"></span></div>
+      <div class="cb">
+        <div class="tools">
+          <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6" stroke-linecap="round"/></svg>
+            <input id="q" type="search" placeholder="Поиск: дата, тип, курьер…" data-inp="q" aria-label="Поиск по сменам"><button class="x" data-act="clearQ" aria-label="Очистить">✕</button></div>
+          <div class="trow" id="tChips">
+            <button class="fc on" data-act="ftype" data-t="all" style="--f:var(--i2)">Все</button>
+            <button class="fc" data-act="ftype" data-t="clients" style="--f:var(--cl)"><i></i>Клиенты</button>
+            <button class="fc" data-act="ftype" data-t="tt" style="--f:var(--tt)"><i></i>ТТ</button>
+            <button class="fc" data-act="ftype" data-t="mixed" style="--f:var(--mx)"><i></i>Смешанные</button>
+            <button class="fc" data-act="fopen" style="--f:var(--wn)"><i></i>Незавершённые</button>
+          </div>
+          <div class="trow">
+            <select class="sel" id="sortSel" data-inp="sort" aria-label="Сортировка">
+              <option value="date-desc">Сначала новые</option><option value="date-asc">Сначала старые</option>
+              <option value="money-desc">Больше заработок</option><option value="hours-desc">Больше часы</option>
+              <option value="km-desc">Больше пробег</option><option value="orders-desc">Больше доставок</option>
+              <option value="delta-desc">Больше расхождение</option></select>
+            <button class="btn s" data-act="bulkToggle" id="bulkBtn">☑ Выбрать</button>
+            <button class="btn s" data-act="saveView">＋ Вид</button>
+            <button class="btn s" data-act="csv">↓ CSV</button>
+          </div>
+          <div class="views" id="views"></div>
+          <div class="sum" id="jSum"></div>
+        </div>
+        <div id="journal"></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="view" id="v-settings"><div class="wrap" id="setBody"></div></section>
+</main>
+
+<button class="fab" id="fab" data-act="new" aria-label="Новая смена"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+<div class="scrim" id="scrim" data-act="close"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+  <div class="grab"></div>
+  <div class="sh"><h3 id="shTitle">Смена</h3><button class="ib" data-act="close" aria-label="Закрыть">✕</button></div>
+  <div class="sb" id="shBody"></div><div class="sf" id="shFoot"></div>
+</div>
+<div class="toasts" id="toasts"></div><div id="bulkHost"></div>
+<input type="file" id="file" accept="application/json,.json" hidden>
+
+<!-- Порядок загрузки = порядок зависимостей. Обычные скрипты, чтобы файл работал и без сервера. -->
+<script src="assets/js/core/util.js"></script>
+<script src="assets/js/core/icons.js"></script>
+<script src="assets/js/core/store.js"></script>
+<script src="assets/js/core/domain.js"></script>
+<script src="assets/js/core/sound.js"></script>
+<script src="assets/js/ui/overlay.js"></script>
+<script src="assets/js/ui/charts.js"></script>
+<script src="assets/js/views/shift-form.js"></script>
+<script src="assets/js/views/shifts.js"></script>
+<script src="assets/js/views/payouts.js"></script>
+<script src="assets/js/views/overview.js"></script>
+<script src="assets/js/views/settings.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

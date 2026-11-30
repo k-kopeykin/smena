@@ -1,0 +1,27 @@
+/* assets/css/tokens.css — палитра «ночная смена»: асфальт, дорожная разметка, фары, одометр */
+:root{
+  --head:58px;--maxw:1180px;--e:cubic-bezier(.22,.9,.28,1);
+  --cl:#FFB020;  /* клиенты — дорожный янтарь */
+  --tt:#4C8DFF;  /* торговые точки — электрический синий */
+  --mx:#FF4D9D;  /* смешанные —.hot magenta */
+  --km:#22D3EE;  /* километраж — циан одометра */
+  --hr:#A3E635;  /* часы — кислотный лайм */
+  --mo:#FF8A1E;  /* деньги — оранжевый фар */
+  --ok:#34D399;--wn:#FBBF24;--dg:#FF5A5A;--in:#38BDF8;
+}
+:root[data-theme=night]{
+  --bg:#0A0D13;--bg2:#0E1219;--sf:#141A24;--sf2:#1A2230;--ov:#212B3B;
+  --ln:#2A3446;--ln2:#212A39;--gl:rgba(10,13,19,.88);
+  --ink:#EAF0FA;--i2:#98A4BA;--i3:#65718A;
+  --sc:rgba(4,6,10,.66);--tr:#232C3C;--sct:#0E1219;--sch:#33405A;
+  --tcl:#FFC862;--ttt:#8FB6FF;--tmx:#FF87BC;--tkm:#67E8F9;--thr:#C4EE7E;--tmo:#FFA65C;
+  --gr:.05;--au:.5;--sh:0 24px 60px -30px rgba(0,0,0,.9);
+}
+:root[data-theme=day]{
+  --bg:#F4EFE6;--bg2:#FBF7F0;--sf:#FFF;--sf2:#FBF6EE;--ov:#FFF;
+  --ln:#E2D8C8;--ln2:#EDE5D8;--gl:rgba(248,244,237,.92);
+  --ink:#171A21;--i2:#5C6474;--i3:#8A91A0;
+  --sc:rgba(38,30,18,.42);--tr:#E7DFD2;--sct:#EFE8DC;--sch:#CDBFA6;
+  --tcl:#9A5B00;--ttt:#1E4FBB;--tmx:#B01F63;--tkm:#0A6E80;--thr:#4B7009;--tmo:#A8500A;
+  --gr:.035;--au:.26;--sh:0 20px 50px -32px rgba(70,50,20,.5);
+}
